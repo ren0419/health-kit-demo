@@ -4,6 +4,15 @@ SwiftUI + HealthKit の動作確認デモアプリです。MVVM アーキテク�
 
 ---
 
+## デモ
+
+<details>
+<summary>iPhone17</summary>
+<p align="center">
+  <img width="250" height="500" alt="ScreenRecording_06-26-2026-16-05-17_1" src="https://github.com/user-attachments/assets/c4ac40d7-776c-4e9d-a3a4-475cdfcab98b" />
+</p>
+</details>
+
 ## 概要 / Overview
 
 | 画面 | 内容 |
