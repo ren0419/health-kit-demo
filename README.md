@@ -139,6 +139,20 @@ guard HKHealthStore.isHealthDataAvailable() else {
 許諾を要求するデータ型を `Set<HKObjectType>` にまとめます。  
 量的データは `HKQuantityType`、カテゴリデータ（睡眠）は `HKCategoryType` を使います。
 
+#### 使用する HKObjectType 一覧
+
+| 識別子 | クラス | 何の数値か | 単位 | 取得範囲 |
+|--------|--------|-----------|------|---------|
+| `stepCount` | `HKQuantityType` | 歩いた歩数 | 歩 (count) | 当日 0:00〜現在の合計 |
+| `heartRate` | `HKQuantityType` | 心拍数（1分あたりの心臓の拍動回数） | bpm (count/min) | 最新の計測値 |
+| `activeEnergyBurned` | `HKQuantityType` | 運動や日常動作で消費したアクティブカロリー（基礎代謝は含まない） | kcal | 当日 0:00〜現在の合計 |
+| `distanceWalkingRunning` | `HKQuantityType` | 歩行・ランニングで移動した距離 | km | 当日 0:00〜現在の合計 |
+| `bodyMass` | `HKQuantityType` | 体重 | kg | 最新の記録値 |
+| `height` | `HKQuantityType` | 身長 | cm | 最新の記録値 |
+| `sleepAnalysis` | `HKCategoryType` | 睡眠の状態（就寝中 / REM / コア / 深い睡眠 / 覚醒など） | 時間 (h) | 前日 8:00〜当日 12:00 の合計睡眠時間 |
+
+> `HKQuantityType` は数値で記録されるデータ、`HKCategoryType` は定義済みのカテゴリ値（`HKCategoryValueSleepAnalysis` など）で記録されるデータです。
+
 ```swift
 // 量的データ（数値で表せるもの）
 let quantityIdentifiers: [HKQuantityTypeIdentifier] = [
